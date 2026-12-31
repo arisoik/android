@@ -37,6 +37,10 @@ build() {
     git clone -q --no-local "$REPO" "$dir"
     git -C "$dir" checkout -q "$COMMIT"
     git -C "$dir" submodule update -q --init --recursive
+    git -C "$dir"/web-ui fetch -q https://github.com/arisoik/web-ui 479c99cdfed3ac2a3f9610bcdf7e333643d3f09e
+    git -C "$dir"/web-ui checkout -q FETCH_HEAD
+    git -C "$dir"/web-ui/peergos fetch -q https://github.com/arisoik/Peergos 3544eeccd37d875cdd35261a91ea0aa3a6a9fe04
+    git -C "$dir"/web-ui/peergos checkout -q FETCH_HEAD
     if [ -n "$strip" ]; then
         local pattern matches
         for pattern in "${FDROID_RM[@]}"; do

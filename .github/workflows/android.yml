@@ -33,6 +33,13 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Take the offline work of web-ui and Peergos
+        run: |
+          git -C web-ui fetch -q https://github.com/arisoik/web-ui 479c99cdfed3ac2a3f9610bcdf7e333643d3f09e
+          git -C web-ui checkout -q FETCH_HEAD
+          git -C web-ui/peergos fetch -q https://github.com/arisoik/Peergos 3544eeccd37d875cdd35261a91ea0aa3a6a9fe04
+          git -C web-ui/peergos checkout -q FETCH_HEAD
+
       # 25 builds/runs the Peergos server (src/peergos/server needs the final
       # java.lang.foreign API); 21 is what Gradle 8.10.2 / AGP 8.8.2 can run on.
       # setup-java points JAVA_HOME at the last entry, so Gradle gets 21 by default.
