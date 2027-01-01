@@ -35,9 +35,9 @@ jobs:
 
       - name: Take every open PR of web-ui and Peergos
         run: |
-          git -C web-ui fetch -q https://github.com/arisoik/web-ui 0da63659565a75b65c71427c80a926b3ff063fcd
+          git -C web-ui fetch -q --no-recurse-submodules --depth 1 https://github.com/arisoik/web-ui 0da63659565a75b65c71427c80a926b3ff063fcd
           git -C web-ui checkout -q FETCH_HEAD
-          git -C web-ui/peergos fetch -q https://github.com/arisoik/Peergos 1d4b69192a4c1d0439b032a08bb49f746b0adc25
+          git -C web-ui/peergos fetch -q --no-recurse-submodules --depth 1 https://github.com/arisoik/Peergos 1d4b69192a4c1d0439b032a08bb49f746b0adc25
           git -C web-ui/peergos checkout -q FETCH_HEAD
 
       # 25 builds/runs the Peergos server (src/peergos/server needs the final
